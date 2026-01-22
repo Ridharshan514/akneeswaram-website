@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog & News | AKNEESHWARAM</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/news.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Tailwind CSS for Modern Styling Updates -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brandRed: '#ce112d',
+                        brandBlue: '#002663',
+                        brandGold: '#f1c40f',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* --- GLOBAL PROFESSIONAL DESIGN --- */
+        h1,
+        h2,
+        h3,
+        h4,
+        .brand-name,
+        .page-title,
+        .section-title {
+            font-family: 'Playfair Display', serif !important;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif !important;
+            background-color: #FFFFFF !important;
+        }
+
+        /* Consistent Header Button */
+        .btn-join {
+            background: linear-gradient(to right, #dc2626, #991b1b) !important;
+            color: white !important;
+            box-shadow: 0 4px 6px -1px rgba(220, 38, 38, 0.4) !important;
+            border: none !important;
+            transition: all 0.3s ease !important;
+            padding: 8px 24px !important;
+            border-radius: 9999px !important;
+            /* full rounded */
+            font-weight: 600 !important;
+        }
+
+        .btn-join:hover {
+            transform: scale(1.05) !important;
+            box-shadow: 0 10px 15px -3px rgba(220, 38, 38, 0.5) !important;
+        }
+
+        /* Footer Dark Theme */
+        footer {
+            background: #0f172a !important;
+            color: white !important;
+            margin-top: -1px;
+        }
+    </style>
+</head>
+
+<body style="background-color: #FFFFFF !important;">
+    <!-- SVG Gradient Definitions (Injected for Modern UI) -->
+    <svg style="width:0;height:0;position:absolute;" aria-hidden="true" focusable="false">
+        <defs>
+            <linearGradient id="grad-red" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#EF4444; stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#B91C1C; stop-opacity:1" />
+            </linearGradient>
+            <linearGradient id="grad-blue" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#6366F1; stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#312E81; stop-opacity:1" />
+            </linearGradient>
+            <linearGradient id="grad-gold" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#FACC15; stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#F59E0B; stop-opacity:1" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- Sticky Header -->
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <a href="index.html" class="brand-link">
+                    <img src="images/logo_header.png" alt="Akneeshwaram" class="brand-logo">
+                    <span class="brand-name">AKNEESHWARAM</span>
+                </a>
+                <button class="btn-join">Join With Us</button>
+            </div>
+            <nav class="desktop-nav">
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li><a href="projects.html" class="nav-link">Projects</a></li>
+                    <li><a href="blog.html" class="nav-link active">Blog</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- GLOBAL SCROLL NAVIGATION STRIP -->
+    <div class="news-nav-wrapper">
+        <div class="news-nav">
+            <a href="index.html" class="sub-nav-link">Home</a>
+            <a href="about.html" class="sub-nav-link">About Us</a>
+            <a href="projects.html" class="sub-nav-link">Projects</a>
+            <a href="blog.html" class="sub-nav-link active">Blog</a>
+            <a href="contact.html" class="sub-nav-link">Contact</a>
+        </div>
+    </div>
+
+    <!-- CSS: PREMIUM REDESIGN OVERRIDES -->
+    <style>
+        /* --- GLOBAL PROFESSIONAL DESIGN --- */
+        h1,
+        h2,
+        h3,
+        h4,
+        .brand-name,
+        .page-title,
+        .section-title {
+            font-family: 'Playfair Display', serif !important;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif !important;
+            color: #475569 !important;
+            background-color: #FAFAFA !important;
+        }
+
+        /* HEADER - Cinematic Scrim */
+        .page-header {
+            position: relative;
+            z-index: 10;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 60%);
+            z-index: 1;
+        }
+
+        .page-title {
+            position: relative;
+            z-index: 2;
+            font-size: 4.5rem !important;
+            font-weight: 800 !important;
+            letter-spacing: -1px !important;
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+        }
+
+        /* MODERN NAV PILLS */
+        .sub-nav-link {
+            font-family: 'Inter', sans-serif !important;
+            font-weight: 600 !important;
+            color: #64748b !important;
+            transition: all 0.3s ease !important;
+            padding: 10px 28px !important;
+            border-radius: 40px !important;
+            background: transparent !important;
+            border: none !important;
+            margin: 0 !important;
+            cursor: pointer;
+        }
+
+        .sub-nav-link:hover {
+            color: #1e293b !important;
+            background: rgba(241, 245, 249, 0.5) !important;
+        }
+
+        .sub-nav-link.active {
+            background: #1e293b !important;
+            /* Dark Premium Active */
+            color: white !important;
+            box-shadow: 0 4px 12px rgba(30, 41, 59, 0.3) !important;
+        }
+
+        /* HEADER & FOOTER */
+        .btn-join {
+            background: linear-gradient(to right, #dc2626, #991b1b) !important;
+            color: white !important;
+            padding: 10px 28px !important;
+            border-radius: 9999px !important;
+            font-weight: 600 !important;
+        }
+
+        footer {
+            background: #0f172a !important;
+            color: white !important;
+            margin-top: -1px;
+            padding-top: 80px !important;
+        }
+    </style>
+
+
+    <!-- Page Header -->
+    <!-- Page Header Wrapper -->
+    <div style="position: relative; overflow: visible;">
+        <!-- Double Curve Vibrant Wave (Peeking out from behind) -->
+        <div class="thick-wave-container wave-middle" style="z-index: 0;">
+            <svg viewBox="0 0 1000 350" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <path class="thick-gold" style="fill-opacity: 0.2 !important;"
+                    d="M0,130 C 100,100 250,90 380,140 C 280,105 100,115 0,160 Z"></path>
+                <path class="thick-red" style="fill-opacity: 0.1 !important;"
+                    d="M0,180 C 300,80 600,320 1000,100 L 1000,280 C 600,500 300,250 0,350 Z"></path>
+                <path class="thick-blue" style="fill-opacity: 0.1 !important;"
+                    d="M0,210 C 300,110 600,350 1000,130 L 1000,210 C 600,430 300,190 0,290 Z"></path>
+                <path class="thick-gold" style="fill-opacity: 0.2 !important;"
+                    d="M0,290 C 300,190 600,430 1000,210 L 1000,240 C 600,460 300,220 0,320 Z"></path>
+            </svg>
+        </div>
+        <!-- Header Image Box -->
+        <div class="page-header"
+            style="background-image: url('images/hero_bg_3.jpg'); position: relative; z-index: 10;">
+            <h1 class="page-title" data-aos="zoom-out">Blog & News</h1>
+        </div>
+    </div>
+    <!-- Blog News Bar -->
+    <!-- Featured Story & Filter -->
+    <!-- 1. FEATURED HERO (The "Modern Magazine" Top Section) -->
+    <!-- Distinct off-white container -->
+    <section class="relative w-full bg-slate-50 py-16 border-b border-slate-100">
+        <div class="container mx-auto px-4 md:px-6">
+
+            <!-- Bento-style Hero Card -->
+            <div data-aos="fade-up"
+                class="w-full bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-100 grid grid-cols-1 lg:grid-cols-2 gap-0 group">
+
+                <!-- Left: High-Res Image Area -->
+                <div class="relative h-[400px] lg:h-[500px] overflow-hidden">
+                    <img src="images/hero_bg_2.jpg" alt="Featured Story"
+                        class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-1000">
+                    <div class="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors"></div>
+                    <div class="absolute top-6 left-6">
+                        <span
+                            class="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-bold uppercase tracking-wider bg-white text-rose-600 shadow-md">
+                            Editor's Pick ❤️
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Right: Content Stack -->
+                <div class="flex flex-col justify-center p-8 lg:p-16 relative">
+                    <!-- Decorative background blur -->
+                    <div
+                        class="absolute -top-20 -right-20 w-64 h-64 bg-rose-50 rounded-full blur-3xl opacity-50 pointer-events-none">
+                    </div>
+
+                    <div class="relative z-10">
+                        <div
+                            class="flex items-center space-x-2 text-sm font-semibold text-slate-400 mb-6 uppercase tracking-wider">
+                            <span>Community</span>
+                            <span class="text-rose-400">•</span>
+                            <span>Oct 24, 2025</span>
+                        </div>
+
+                        <h2 class="text-4xl lg:text-5xl font-playfair font-bold text-slate-900 mb-6 leading-tight">
+                            The Power of Community
+                        </h2>
+
+                        <p class="text-lg text-slate-600 mb-10 leading-relaxed">
+                            Discover how local grassroots movements in Sri Lanka are coming together to solve the water
+                            crisis, one village at a time. A story of resilience, hope, and unity.
+                        </p>
+
+                        <a href="blog-detail.html?id=4"
+                            class="inline-flex items-center justify-center px-8 py-3 text-base font-bold text-white transition-all duration-200 bg-slate-900 rounded-full hover:bg-slate-800 hover:shadow-lg hover:-translate-y-1">
+                            Read Full Story
+                            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. FILTER & UTILITY BAR -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4 md:px-6 flex flex-col items-center">
+
+            <div data-aos="fade-up"
+                class="relative inline-flex flex-wrap justify-center items-center gap-2 p-2 bg-slate-50/80 backdrop-blur rounded-full border border-slate-200 shadow-sm">
+                <button class="sub-nav-link active" data-cat="All">All Stories</button>
+                <button class="sub-nav-link" data-cat="Education">Education</button>
+                <button class="sub-nav-link" data-cat="Health">Health</button>
+                <button class="sub-nav-link" data-cat="Community">Community</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 3. MAIN ARTICLE GRID -->
+    <section class="pb-24 bg-white">
+        <div class="container mx-auto px-4 md:px-6">
+            <!-- News Grid Container (Rendered by JS) -->
+            <!-- We use 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10' classes inside the JS renderer -->
+            <div id="news-grid" class="min-h-[400px]">
+                <!-- Skeleton loader / JS content goes here -->
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer style="position: relative;">
+        <!-- Double Curve Vibrant Wave -->
+        <div class="thick-wave-container wave-bottom-align"
+            style="top: -2px; bottom: auto; transform: scaleY(-1); z-index: 10; pointer-events: none;">
+            <svg viewBox="0 0 1000 350" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <path class="thick-gold" style="fill-opacity: 0.2 !important;"
+                    d="M0,130 C 100,100 250,90 380,140 C 280,105 100,115 0,160 Z"></path>
+                <path class="thick-red" style="fill-opacity: 0.1 !important;"
+                    d="M0,180 C 300,80 600,320 1000,100 L 1000,280 C 600,500 300,250 0,350 Z">
+                </path>
+                <path class="thick-blue" style="fill-opacity: 0.1 !important;"
+                    d="M0,210 C 300,110 600,350 1000,130 L 1000,210 C 600,430 300,190 0,290 Z">
+                </path>
+                <path class="thick-gold" style="fill-opacity: 0.2 !important;"
+                    d="M0,290 C 300,190 600,430 1000,210 L 1000,240 C 600,460 300,220 0,320 Z">
+                </path>
+            </svg>
+        </div>
+        <div class="container">
+            <div class="footer-brand" style="text-align: center; margin-bottom: 50px;"><img src="images/logo_clean.png"
+                    alt="Akneeshwaram Logo"
+                    style="height: 100px; width: auto; display: block; margin: 0 auto 15px auto; filter: brightness(0) invert(1);">
+                <h2 style="color: white; font-size: 2.5rem; text-transform: uppercase; margin: 0;">
+                    Akneeshwaram</h2>
+            </div>
+            < !-- Standard footer grid... -->
+                <div class="footer-grid">
+                    <div class="footer-col">
+                        <h4
+                            style="border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 10px; display: inline-block;">
+                            Our Mission</h4>
+                        <p style="margin-top: 15px;">Empowering communities through
+                            sustainable development,
+                            education,
+                            and compassion.</p>
+                    </div>
+                    < !-- Other cols... -->
+                        <div class="footer-col" style="padding-left: 10px;">
+                            <h4
+                                style="border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 10px; display: inline-block;">
+                                Quick Links</h4>
+                            <ul style="list-style: none; margin-top: 15px;">
+                                <li style="margin-bottom: 8px;"><a href="about.html">About
+                                        Us</a></li>
+                                <li style="margin-bottom: 8px;"><a href="projects.html">Our
+                                        Projects</a></li>
+                                <li style="margin-bottom: 8px;"><a href="blog.html">Blog</a>
+                                </li>
+                                <li><a href="contact.html">Contact</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer-col">
+                            <h4
+                                style="border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 10px; display: inline-block;">
+                                Contact</h4>
+                            <div style="margin-top: 15px;">
+                                <p>123 Independence Ave,
+                                    <br>Colombo 07
+                                </p>
+                                <p>+94 11 234 5678</p>
+                                <p>hello@akneeshwaram.org</p>
+                            </div>
+                        </div>
+                        <div class="footer-col">
+                            <h4
+                                style="border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 10px; display: inline-block;">
+                                Follow Us</h4>
+                            <div style="margin-top: 15px;">FB IG TW LN </div>
+                        </div>
+                </div>
+        </div>
+    </footer>
+    < !-- Join Modal -->
+        <div id="joinModal" class="modal">
+            <div class="modal-content"><span class="close-modal">&times;
+                </span>
+                <div class="modal-header">
+                    <h2>Join With Us</h2>
+                    <p>Be a part of our mission to create lasting impact.</p>
+                </div>
+                <form id="joinForm" class="modal-form">
+                    <div class="form-group"><label for="join-name" class="form-label">Full
+                            Name</label><input type="text" id="join-name" class="form-control"
+                            placeholder="Enter your full name" required></div>
+                    <div class="form-group"><label for="join-phone" class="form-label">Phone
+                            Number</label><input type="tel" id="join-phone" class="form-control"
+                            placeholder="Enter your phone number" required></div><button type="submit"
+                        style="width: 100%; margin-top: 10px; background: linear-gradient(to right, #dc2626, #991b1b) !important; color: white !important; box-shadow: 0 4px 6px -1px rgba(220, 38, 38, 0.4) !important; border: none !important; padding: 12px 24px !important; border-radius: 9999px !important; font-weight: 600 !important; cursor: pointer;">Submit</button>
+                </form>
+            </div>
+        </div>
+        <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+        <script src="js/news-data.js"></script>
+        <script src="js/news-renderer.js"></script>
+        <script src="js/script.js"></script>
+        <script>document.addEventListener('click', (e) => {
+                const card = e.target.closest('.news-card');
+
+                if (card) {
+                    const cards = Array.from(document.querySelectorAll('.news-card'));
+                    const index = cards.indexOf(card);
+
+                    if (index !== -1) {
+                        window.location.href = `blog-detail.html?id=$ {
+                            newsData[index].id
+                        }
+
+                        `;
+                    }
+                }
+            });
+        </script>
+</body>
+
+</html>

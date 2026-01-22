@@ -1,0 +1,1709 @@
+/* Fonts: Playfair Display (Headings) & Inter (Body) for Premium Readability */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700;900&display=swap');
+
+:root {
+    --bg-white: #FDFBF7;
+    /* Soft Warm Cream (Premium Parchment) */
+    --bg-light: #F2EFE9;
+    /* Slightly darker cream for sections */
+    --text-dark: #1E293B;
+    --text-body: #475569;
+    --brand-red: #9E2A2F;
+    --brand-blue: #1D3D7D;
+    --brand-gold: #D4AF37;
+    --primary-blue: var(--brand-blue);
+    --accent-gold: var(--brand-gold);
+    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.12);
+    --header-height: 90px;
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+    --container-width: 1200px;
+}
+
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-white);
+    color: var(--text-body);
+    font-family: var(--font-body);
+    line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+}
+
+/* --- GLOBAL BODY WATERMARK REMOVED for Cleaner Look (Optional, keeping subtle if preferred) --- */
+/* (Currently keeping existing behavior but ensuring it blends) */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(217, 35, 35, 0.02) 0%, transparent 40%),
+        radial-gradient(circle at 90% 90%, rgba(72, 69, 160, 0.02) 0%, transparent 40%);
+    z-index: -2;
+    pointer-events: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+a {
+    text-decoration: none;
+    transition: all 0.3s ease;
+    color: inherit;
+    position: relative;
+}
+
+/* Global Constraint to Prevent Overflow */
+html,
+body {
+    max-width: 100vw;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+/* Utilities */
+.container {
+    width: 90%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    position: relative;
+    box-sizing: border-box;
+    /* Crucial for preventing padding overflow */
+}
+
+/* Force widths on sections to prevent child expansion */
+section,
+header,
+footer {
+    max-width: 100vw;
+    box-sizing: border-box;
+    overflow-x: hidden;
+    /* Local constraint */
+}
+
+.container {
+    width: 90%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    position: relative;
+}
+
+/* Buttons with Hover Motion */
+.btn {
+    display: inline-block;
+    padding: 14px 32px;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    border-radius: 50px;
+    /* Pill shape */
+    cursor: pointer;
+    border: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-gold {
+    background: linear-gradient(135deg, var(--brand-red), #b91c1c);
+    color: white;
+    box-shadow: 0 4px 15px rgba(217, 35, 35, 0.4);
+}
+
+.btn-gold:hover {
+    background: linear-gradient(135deg, #b91c1c, var(--brand-red));
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(217, 35, 35, 0.5);
+}
+
+.btn-blue {
+    background: linear-gradient(135deg, var(--brand-blue), #373385);
+    color: white;
+    box-shadow: 0 4px 15px rgba(72, 69, 160, 0.4);
+}
+
+.btn-blue:hover {
+    background: linear-gradient(135deg, #373385, var(--brand-blue));
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(72, 69, 160, 0.5);
+}
+
+.btn-link:hover {
+    text-decoration: none;
+    margin-left: 5px;
+}
+
+/* 1. Sticky Header */
+header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 3px solid var(--brand-gold);
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo img {
+    height: 70px;
+    width: auto;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 35px;
+    align-items: center;
+    list-style: none;
+}
+
+.nav-link {
+    color: var(--text-dark);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--brand-blue);
+}
+
+.nav-link::after {
+    content: '';
+    display: block;
+    width: 0;
+    height: 2px;
+    background: var(--brand-red);
+    /* Red underline for contrast */
+    transition: width 0.3s;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+.mobile-toggle {
+    display: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: var(--text-dark);
+}
+
+/* 2. Hero Section (Cinema Box) */
+.hero-section {
+    padding: 60px 0;
+    background-color: transparent;
+    /* Allow waves to show through if behind */
+    position: relative;
+    overflow: visible;
+    /* Ensure waves peeking out are visible */
+}
+
+.hero-box {
+    position: relative;
+    width: 90%;
+    /* Slightly narrower to show more waves on sides */
+    max-width: 1300px;
+    height: 650px;
+    margin: 0 auto;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    z-index: 10;
+    /* Solidly above background waves */
+}
+
+.slider-wrapper,
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.slide {
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+    transform: scale(1.05);
+    /* Slight zoom start */
+    animation: zoomOut 8s infinite alternate;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+@keyframes zoomOut {
+    from {
+        transform: scale(1.1);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+
+.hero-scrim {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 70%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 60%, rgba(0, 0, 0, 0) 100%);
+    z-index: 1;
+}
+
+.hero-content {
+    position: absolute;
+    bottom: 140px;
+    left: 60px;
+    /* Moved back to the original left side */
+    z-index: 20;
+    color: white;
+    max-width: 800px;
+    text-align: left;
+}
+
+.hero-title {
+    color: var(--accent-gold);
+    font-size: 4.5rem;
+    line-height: 1;
+    margin-bottom: 20px;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+}
+
+.hero-taglines {
+    font-size: 1.4rem;
+    font-family: var(--font-heading);
+    font-style: italic;
+    border-left: 4px solid var(--accent-gold);
+    /* Restored left border */
+    padding-left: 20px;
+    padding-right: 0;
+    text-align: left;
+}
+
+.hero-taglines p {
+    margin: 0;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+/* Page Header (Inner) */
+.page-header {
+    height: 350px;
+    position: relative;
+    /* For background wave */
+    width: 95%;
+    max-width: 1300px;
+    margin: 40px auto;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.page-header::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.page-title {
+    position: relative;
+    z-index: 2;
+    color: white;
+    font-size: 4rem;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* 3. Ticker */
+.ticker-wrap {
+    background: var(--bg-white);
+    border-bottom: 1px solid #f1f5f9;
+    height: 60px;
+    line-height: 60px;
+    overflow: hidden;
+}
+
+.ticker {
+    display: inline-block;
+    white-space: nowrap;
+    animation: ticker 40s linear infinite;
+}
+
+.ticker:hover {
+    animation-play-state: paused;
+}
+
+/* Pause on hover */
+
+.ticker-item {
+    display: inline-block;
+    padding: 0 40px;
+    font-weight: 700;
+    color: var(--text-dark);
+    font-size: 0.95rem;
+    font-family: var(--font-heading);
+}
+
+.ticker-item span {
+    color: var(--accent-gold);
+    margin-right: 10px;
+    font-size: 1.2rem;
+}
+
+@keyframes ticker {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* 4. Sections & Layouts */
+/* 4. Sections & Layouts - REDUCED PADDING */
+.section {
+    padding: 60px 0;
+    /* Reduced from 100px */
+    position: relative;
+}
+
+/* ... (Leaving other styles intact if not conflicting) ... */
+/* NOTE: The above .section rule overrides the previous one. */
+
+/* 10. MOBILE IMAGE & LAYOUT FIXES */
+@media (max-width: 600px) {
+
+    /* Tighten spacing on mobile */
+    .section {
+        padding: 40px 0;
+    }
+
+    .section-title {
+        margin-bottom: 30px;
+        font-size: 2rem;
+    }
+
+    /* Hero Image Fixed Height */
+    .hero-box {
+        height: 50vh !important;
+        /* Fixed height for mobile */
+        min-height: 400px;
+    }
+
+    /* Ensure slider images cover */
+    .slide {
+        object-fit: cover;
+    }
+
+    /* Founder Image Fix: Smaller & Centered */
+    .split-img img {
+        width: 75% !important;
+        /* ~ w-2/3 or w-3/4 */
+        max-width: 300px;
+        margin: 0 auto 30px auto;
+        display: block;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        /* shadow-md */
+    }
+
+    /* Center the Founder Quote/Text to match */
+    .split-text {
+        text-align: center;
+    }
+
+    .section-title {
+        text-align: center !important;
+        /* Force center title on mobile */
+    }
+
+    /* Footer Mobile Grid Fix */
+    /* We need to select the Footer Grid specifically */
+    .footer-grid {
+        display: grid !important;
+        grid-template-columns: 1fr;
+        /* Default stack */
+        gap: 30px;
+    }
+
+    /* 
+       However, user wants "Quick Links" and "Contact" in a 2-col grid. 
+       This depends on HTML structure. 
+       If they are separate siblings in .footer-grid, we can span them?
+       Better approach: We will change HTML to group them or use nth-child.
+       
+       Let's assume the HTML structure is: 
+       Col 1: Logo/Desc
+       Col 2: Quick Links
+       Col 3: Contact
+       Col 4: Follow Us
+       
+       We can make the grid 2 columns on mobile.
+       Col 1 (Logo) -> Span 2
+       Col 2 (Links) -> 1
+       Col 3 (Contact) -> 1
+       Col 4 (Follow) -> Span 2
+    */
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 20px !important;
+    }
+
+    /* Logo Column (1st) span full width */
+    .footer-col:nth-child(1) {
+        grid-column: span 2;
+        text-align: center;
+    }
+
+    /* Quick Links (2nd) - Auto */
+    /* Contact (3rd) - Auto */
+
+    /* Follow Us (4th) span full width */
+    .footer-col:nth-child(4) {
+        grid-column: span 2;
+        text-align: center;
+    }
+}
+
+/* Footer Logo Size Increase */
+.footer-col img {
+    height: 80px !important;
+    /* Increased from 50px */
+    width: auto;
+    opacity: 1 !important;
+    /* High contrast */
+    margin-bottom: 15px;
+}
+
+.bg-light {
+    background-color: var(--bg-light);
+}
+
+.section-title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--accent-gold);
+    margin: 15px auto 0;
+}
+
+/* Process Steps */
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    text-align: center;
+}
+
+.process-step {
+    position: relative;
+    padding: 20px;
+}
+
+.process-icon {
+    width: 80px;
+    height: 80px;
+    background: white;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: var(--accent-gold);
+    box-shadow: var(--shadow-soft);
+    transition: 0.3s;
+}
+
+.process-step:hover .process-icon {
+    transform: scale(1.1);
+    box-shadow: var(--shadow-hover);
+}
+
+.process-step::after {
+    content: '→';
+    position: absolute;
+    top: 40px;
+    right: -30px;
+    font-size: 2rem;
+    color: #cbd5e1;
+}
+
+.process-step:last-child::after {
+    display: none;
+}
+
+/* Live Stats (Count Up) */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    text-align: center;
+}
+
+.stat-item {
+    background: white;
+    padding: 40px 20px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-soft);
+    transition: 0.3s;
+}
+
+.stat-item:hover {
+    transform: translateY(-10px);
+}
+
+.stat-num {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--primary-blue);
+    line-height: 1;
+    margin-bottom: 10px;
+    font-family: var(--font-heading);
+}
+
+.stat-lbl {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Timeline (Vertical) */
+.timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    background: #e2e8f0;
+    transform: translateX(-50%);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 60px;
+    width: 50%;
+    padding: 0 40px;
+}
+
+.timeline-item:nth-child(odd) {
+    left: 0;
+    text-align: right;
+}
+
+.timeline-item:nth-child(even) {
+    left: 50%;
+    text-align: left;
+}
+
+.timeline-dot {
+    position: absolute;
+    top: 0;
+    width: 20px;
+    height: 20px;
+    background: var(--accent-gold);
+    border-radius: 50%;
+    border: 4px solid white;
+    box-shadow: 0 0 0 2px var(--accent-gold);
+}
+
+.timeline-item:nth-child(odd) .timeline-dot {
+    right: -10px;
+}
+
+.timeline-item:nth-child(even) .timeline-dot {
+    left: -10px;
+}
+
+.timeline-year {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--accent-gold);
+    margin-bottom: 10px;
+}
+
+/* Filter Buttons */
+.filter-bar {
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+    z-index: 20;
+    /* Ensure active over waves */
+}
+
+.filter-btn,
+.filter-bar .sub-nav-link {
+    display: inline-block;
+    padding: 10px 25px;
+    margin: 0 5px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    /* Subtle border */
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text-dark);
+    transition: 0.3s;
+    background: rgba(255, 255, 255, 0.95);
+    /* Nearly solid white background */
+    backdrop-filter: blur(4px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    /* Soft lift */
+    text-decoration: none;
+}
+
+.filter-btn.active,
+.filter-btn:hover,
+.filter-bar .sub-nav-link.active,
+.filter-bar .sub-nav-link:hover {
+    background: var(--primary-blue);
+    color: white;
+    border-color: var(--primary-blue);
+    box-shadow: 0 4px 10px rgba(29, 61, 125, 0.3);
+    /* Soft lift */
+}
+
+/* Card Zoom Effect */
+.news-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    transition: 0.4s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.news-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-hover);
+}
+
+.news-img {
+    height: 240px;
+    background-size: cover;
+    background-position: center;
+    transition: 0.5s;
+}
+
+.news-card:hover .news-img {
+    transform: scale(1.05);
+}
+
+.news-body {
+    padding: 30px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.news-title {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+}
+
+/* Team Overlay */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+.team-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    height: 350px;
+}
+
+.team-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.4s;
+}
+
+.team-card:hover .team-bg {
+    transform: scale(1.1);
+    filter: grayscale(100%);
+}
+
+.team-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+    padding: 20px;
+    transform: translateY(100%);
+    transition: 0.4s;
+    color: white;
+    text-align: center;
+}
+
+.team-card:hover .team-overlay {
+    transform: translateY(0);
+}
+
+/* Floating Labels Form */
+.form-group {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 15px 10px;
+    border: none;
+    border-bottom: 2px solid #e2e8f0;
+    font-family: inherit;
+    font-size: 1rem;
+    background: transparent;
+    transition: 0.3s;
+}
+
+.form-control:focus {
+    outline: none;
+    border-bottom-color: var(--brand-red);
+}
+
+.form-label {
+    position: absolute;
+    top: 15px;
+    left: 10px;
+    color: #94a3b8;
+    pointer-events: none;
+    transition: 0.3s;
+}
+
+.form-control:focus+.form-label,
+.form-control:not(:placeholder-shown)+.form-label {
+    top: -10px;
+    font-size: 0.8rem;
+    color: var(--brand-red);
+}
+
+/* Footer */
+footer {
+    background: #1e1b4b;
+    /* Vibrant Navy for the curvy design */
+    color: #cbd5e1;
+    padding: 80px 0;
+    position: relative;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+}
+
+.footer-col h4 {
+    color: white;
+    margin-bottom: 25px;
+}
+
+.social-icons a {
+    display: inline-block;
+    margin-right: 15px;
+    font-size: 1.2rem;
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    color: var(--brand-gold);
+    transform: translateY(-3px);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .nav-menu {
+        display: none;
+    }
+
+    .mobile-toggle {
+        display: block;
+    }
+
+    .hero-box {
+        width: 100%;
+        height: 500px;
+        border-radius: 0;
+    }
+
+    /* Edge to edge */
+    .hero-content {
+        left: 20px;
+        bottom: 40px;
+    }
+
+    .hero-title {
+        font-size: 3rem;
+    }
+
+    .process-grid,
+    .stats-grid,
+    .team-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .process-step::after {
+        transform: rotate(90deg);
+        top: auto;
+        bottom: -30px;
+        right: 50%;
+    }
+
+    .timeline::before {
+        left: 20px;
+    }
+
+    .timeline-item {
+        width: 100%;
+        padding-left: 50px;
+        text-align: left !important;
+    }
+
+    .timeline-item:nth-child(even) {
+        left: 0;
+    }
+
+    .timeline-dot {
+        left: 10px !important;
+    }
+}
+
+/* --- GLOBAL NAVIGATION FIX (NO HAMBURGER) --- */
+/* 1. Hide the old Hamburger Menu EVERYWHERE */
+.mobile-toggle {
+    display: none !important;
+}
+
+/* 2. Hide Desktop Nav on Mobile */
+@media (max-width: 900px) {
+    .nav-menu {
+        display: none !important;
+    }
+}
+
+/* 3. Sticky Horizontal Scroll Strip Styles */
+.news-nav-wrapper {
+    position: sticky;
+    top: 90px;
+    /* Below main header */
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    z-index: 999;
+    border-bottom: 2px solid var(--border-color);
+    padding: 0 16px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+@media (max-width: 900px) {
+    .news-nav-wrapper {
+        top: 0px;
+        /* On mobile, if header scrolls, this sticks to top. */
+        /* OR if header is sticky?? 
+           Let's assume Header IS sticky at top:0. 
+           Then this needs to be top:90px.
+           BUT to save space on mobile, maybe we just want this?
+           Let's stick to 'below header' for now.
+        */
+        top: 90px;
+    }
+
+    /* If header height is smaller on mobile? 
+       Let's check header styles. Height is var(--header-height)=90px.
+    */
+}
+
+.news-nav {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    white-space: nowrap;
+    gap: 20px;
+    padding: 12px 0;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    align-items: center;
+}
+
+.news-nav::-webkit-scrollbar {
+    display: none;
+}
+
+.sub-nav-link {
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #64748B;
+    padding: 8px 16px;
+    border-radius: 30px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.3s;
+    background: #F1F5F9;
+    /* Pill background for visibility */
+    border: 1px solid transparent;
+}
+
+.sub-nav-link.active,
+.sub-nav-link:hover {
+    color: #0F172A;
+    background: white;
+    border-color: #0F172A;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* 4. Global Mobile Grid Override */
+@media (max-width: 600px) {
+
+    .news-container .grid,
+    #news-grid,
+    .projects-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+    }
+}
+
+/* 5. Force Single Column specifically for PROJECTS Page standard */
+.process-grid.projects-list {
+    grid-template-columns: 1fr !important;
+}
+
+/* 6. Force 2-Column Grid for Leadership Team and Stats on Mobile */
+@media (max-width: 600px) {
+
+    .team-grid,
+    .stats-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 15px !important;
+    }
+
+    /* Adjust Team Card Height for Mobile */
+    .team-card {
+        height: 250px !important;
+        /* Reduce height from 350px to fit better */
+    }
+}
+
+/* 7. Force 2-Column Grid for 'Our Approach' on Home Page */
+.process-grid.home-approach-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+}
+
+/* Ensure it stays 2-col on mobile too */
+@media (max-width: 600px) {
+    .process-grid.home-approach-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 20px !important;
+    }
+
+    /* Remove the 'arrow' if it breaks the 2-col layout visual */
+    .home-approach-grid .process-step::after {
+        display: none !important;
+    }
+}
+
+/* 8. PREVENT NAVIGATION DUPLICATION ON DESKTOP */
+/* We have standard Header Nav on Desktop. We only need the Scroll Strip on Mobile. */
+@media (min-width: 901px) {
+    .news-nav-wrapper {
+        display: none !important;
+    }
+}
+
+/* --- PREMIUM VISUAL UPGRADES ("WOW" FACTOR) --- */
+
+/* 1. GLASSMORPHISM NAVIGATION */
+/* Main Header Backdrop */
+header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 3px solid var(--brand-gold);
+    /* Added Golden Yellow Border */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+/* Sticky Scroll Strip Backdrop */
+.news-nav-wrapper {
+    background: rgba(255, 255, 255, 0.85);
+    /* Slightly more transparent */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* 2. CINEMATIC PARALLAX HERO */
+.hero,
+.page-header {
+    background-attachment: fixed;
+    /* Creates the parallax scrolling effect */
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+/* Mobile Fix: Parallax can be jittery on mobile, so we turn it off for small screens */
+@media (max-width: 768px) {
+
+    .hero,
+    .page-header {
+        background-attachment: scroll;
+    }
+}
+
+/* 3. TACTILE CARD INTERACTIONS (Lift & Zoom) */
+/* Apply to all card types: .card, .news-card, .team-card */
+.news-card,
+.team-card,
+.card {
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+    /* Bouncy physics */
+    overflow: hidden;
+    /* Needed for image zoom constraint */
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    /* Clean border */
+}
+
+.news-card:hover,
+.team-card:hover,
+.card:hover {
+    transform: translateY(-10px);
+    /* Lift up */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    /* Deep shadow */
+}
+
+/* Image Zoom Logic */
+.news-card .news-img,
+.team-card .team-img {
+    transition: transform 0.6s ease;
+}
+
+.news-card:hover .news-img,
+.team-card:hover .team-img {
+    transform: scale(1.05);
+    /* Subtle zoom */
+}
+
+/* 4. ANIMATED COUNTERS STYLING */
+.stat-item {
+    text-align: center;
+    padding: 20px;
+}
+
+.stat-number {
+    font-family: var(--font-heading);
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--primary-blue);
+    margin-bottom: 10px;
+    display: block;
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 1.1rem;
+    color: var(--text-heading);
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Mobile Responsive Stats */
+@media (max-width: 600px) {
+    .stat-item {
+        padding: 10px;
+        /* Reduce padding */
+    }
+
+    .stat-number {
+        font-size: 2rem;
+        /* Reduce from 3.5rem */
+    }
+
+    .stat-label {
+        font-size: 0.8rem;
+        /* Reduce label size */
+        letter-spacing: 0.5px;
+    }
+}
+
+/* Branding Header Updates - Premium Typography */
+.brand-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+}
+
+.brand-link:hover {
+    opacity: 0.9;
+}
+
+.brand-logo {
+    height: 55px;
+    /* Slightly larger for presence */
+    width: auto;
+    transition: transform 0.3s ease;
+}
+
+.brand-link:hover .brand-logo {
+    transform: scale(1.05);
+    /* Subtle zoom on hover */
+}
+
+.brand-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 1.8rem;
+    color: var(--brand-blue);
+    /* Royal Blue per brand */
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    line-height: 1;
+}
+
+/* Response Sizing */
+@media (max-width: 768px) {
+    .logo {
+        gap: 10px;
+    }
+
+    .brand-logo {
+        height: 45px;
+    }
+
+    .brand-name {
+        font-size: 1.2rem;
+        /* Shrunk for button space */
+        letter-spacing: 1px;
+    }
+}
+
+@media (max-width: 480px) {
+    .brand-link {
+        gap: 6px;
+    }
+
+    .brand-logo {
+        height: 35px;
+    }
+
+    .brand-name {
+        font-size: 1rem;
+        /* Shrunk for button space */
+        letter-spacing: 0.5px;
+    }
+}
+
+/* --- DESKTOP OPTIMIZATIONS (PC View Fixes) --- */
+@media (min-width: 1024px) {
+
+    /* 1. Container Width Control (Stop Stretching) */
+    .container,
+    .news-container {
+        max-width: 1200px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    /* 2. Grid Expansions (4-Columns on PC) */
+    .process-grid.home-approach-grid,
+    .stats-grid,
+    .team-grid,
+    #news-grid {
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 30px !important;
+    }
+
+    /* 3. Hero Section Height (Impactful on PC) */
+    .hero-section,
+    .hero-box {
+        height: 600px !important;
+        /* Taller for desktop */
+    }
+
+    /* 4. Navigation Bar (Centered & Clean) */
+    .news-nav {
+        justify-content: center !important;
+        overflow-x: hidden !important;
+        /* Remove scroll */
+        gap: 40px !important;
+        /* More breathing room */
+    }
+
+    .news-nav::-webkit-scrollbar {
+        display: none !important;
+    }
+
+    /* Founder Image Sizing */
+    .split-layout {
+        display: flex;
+        align-items: center;
+        gap: 60px;
+    }
+
+    .split-img {
+        width: 40% !important;
+        /* Restrict width */
+    }
+
+    .split-text {
+        width: 60% !important;
+    }
+}
+
+/* --- JOIN WITH US BUTTON & MODAL --- */
+.btn-join {
+    background: linear-gradient(135deg, var(--brand-red), #b91c1c);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    white-space: nowrap;
+}
+
+.btn-join:hover {
+    background-color: #059669;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(16, 185, 129, 0.4);
+}
+
+@media (max-width: 768px) {
+    .btn-join {
+        padding: 6px 12px;
+        font-size: 0.7rem;
+        letter-spacing: 0.5px;
+    }
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 40px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 450px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    position: relative;
+    animation: modalFadeUp 0.4s ease;
+}
+
+@keyframes modalFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.close-modal {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #94a3b8;
+    transition: 0.3s;
+}
+
+.close-modal:hover {
+    color: var(--text-dark);
+}
+
+.modal-header h2 {
+    margin-bottom: 5px;
+    font-size: 2rem;
+}
+
+.modal-header p {
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+.modal-form .form-group {
+    margin-bottom: 25px;
+    /* Increased spacing */
+    position: relative;
+    /* Context for inputs */
+}
+
+.modal-form .form-label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 700;
+    color: var(--text-dark);
+    font-size: 0.95rem;
+    position: relative;
+    /* Ensure it doesn't collapse */
+}
+
+.modal-form .form-control {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: 0.3s;
+    background: #fff;
+    /* Ensure solid background */
+}
+
+.modal-form .form-control:focus {
+    border-color: #10B981;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+/* --- CONTACT PAGE OPTIMIZATIONS --- */
+.contact-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+    margin-bottom: 60px;
+}
+
+@media (min-width: 1024px) {
+    .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: start;
+    }
+}
+
+.map-full-width {
+    width: 100%;
+}
+
+/* --- THICK BRAND WAVES (Logo Theme - Bold & Solid) --- */
+.thick-wave-container {
+    position: absolute;
+    left: -10%;
+    width: 120%;
+    height: 300px;
+    overflow: visible;
+    z-index: 1;
+    /* Lowest level: behind everything */
+    pointer-events: none;
+}
+
+.thick-wave-container svg {
+    width: 100%;
+    height: 100%;
+}
+
+.wave-middle {
+    top: 50%;
+    transform: translateY(-50%);
+    height: 600px;
+    z-index: 0;
+}
+
+.wave-bottom-align {
+    bottom: -1px;
+    /* Slight overlap to prevent gaps */
+    height: 200px;
+    /* Grounded height */
+    z-index: 5;
+}
+
+.wave-header-grounded {
+    top: auto !important;
+    bottom: 0 !important;
+    height: 140px !important;
+    z-index: 15;
+}
+
+/* Base Content Stacking Fix */
+/* Stacking Context Fix: Slider < Wave < Scrim < Content */
+.slider-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    /* Background layer */
+}
+
+.thick-wave-container {
+    position: absolute;
+    left: -10%;
+    width: 120%;
+    height: 600px;
+    overflow: visible;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.hero-scrim {
+    display: none;
+    /* Removed black shade as requested */
+}
+
+
+
+.hero-box,
+.page-header,
+.footer-grid,
+.footer-brand,
+.container,
+.split-layout,
+.split-text,
+.section-title,
+.split-img {
+    position: relative;
+    z-index: 10;
+}
+
+/* Thick Wave Layer Saturation & 3D Silk Effect */
+.thick-wave-container svg {
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.25));
+    /* Adds the 3D ribbon lift */
+}
+
+/* Specific Colors */
+/* Specific Colors - Updated to Modern Gradients */
+/* Note: These rely on the SVG Defs injected into HTML */
+.thick-red {
+    fill: url(#grad-red);
+    fill-opacity: 0.95;
+    /* Fallback for safety */
+    fill: var(--brand-red);
+    fill: url(#grad-red);
+}
+
+.thick-blue {
+    fill: url(#grad-blue);
+    fill-opacity: 0.95;
+    /* Fallback */
+    fill: var(--brand-blue);
+    fill: url(#grad-blue);
+}
+
+.thick-gold {
+    fill: url(#grad-gold);
+    fill-opacity: 0.95;
+    /* Fallback */
+    fill: var(--brand-gold);
+    fill: url(#grad-gold);
+}
+
+/* Enhanced Readability Over Thick Waves */
+.hero-title,
+.hero-taglines p,
+.section-title,
+.split-text p {
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Section Specific Fixes */
+.hero-section,
+.section {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Removing old wave layers to prioritize the new thick style */
+.brand-wave-container svg {
+    display: block;
+}
+
+
+/* --- ELEGANT BRAND WAVES (Logo Theme) --- */
+.brand-wave-container {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+    /* Physically behind everything */
+    pointer-events: none;
+    background: transparent;
+}
+
+.wave-top {
+    top: 0;
+    bottom: auto;
+}
+
+.wave-bottom {
+    bottom: 0;
+    top: auto;
+}
+
+/* Ensure content stays above the background wave */
+.hero-box,
+.page-header,
+.footer-grid,
+.footer-brand,
+.container,
+.split-text,
+.section-title {
+    position: relative;
+    z-index: 2;
+}
+
+.brand-wave-container svg {
+    position: absolute;
+    width: 100%;
+    height: auto;
+    min-height: 200px;
+}
+
+.wave-top svg {
+    top: -2px;
+    transform: rotate(180deg);
+}
+
+.wave-bottom svg {
+    bottom: -2px;
+}
+
+.wave-layer-red {
+    fill: var(--brand-red);
+    opacity: 0.9;
+}
+
+.wave-layer-blue {
+    fill: var(--brand-blue);
+    opacity: 0.9;
+}
+
+.wave-layer-gold {
+    fill: var(--brand-gold);
+    opacity: 1;
+}
+
+
+
+@media (max-width: 768px) {
+    .brand-wave-container {
+        height: 80px;
+    }
+}

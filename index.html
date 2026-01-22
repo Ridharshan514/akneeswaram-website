@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKNEESHWARAM | Alive & Engaging</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/news.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Tailwind CSS for Modern Styling Updates -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brandRed: '#ce112d',
+                        brandBlue: '#002663',
+                        brandGold: '#f1c40f',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* --- PREMIUM UI/UX OVERRIDES (Award-Winning Style) --- */
+
+        /* 1. TYPOGRAPHY - The "Editorial" Look */
+        h1,
+        h2,
+        h3,
+        h4,
+        .brand-name,
+        .hero-title,
+        .section-title {
+            font-family: 'Playfair Display', serif !important;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif !important;
+            color: #475569 !important;
+            /* Soft Slate-600 for premium readability */
+            background-color: #FAFAFA !important;
+            /* Very subtle off-white for depth */
+        }
+
+        /* 2. HERO SECTION - Cinematic */
+        .hero-title {
+            font-size: 5rem !important;
+            /* Massive grandeur */
+            font-weight: 800 !important;
+            letter-spacing: -2px !important;
+            /* Tight tracking for modern look */
+            line-height: 1.1 !important;
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+        }
+
+        .hero-taglines p {
+            font-size: 1.5rem !important;
+            font-weight: 300 !important;
+            letter-spacing: 1px !important;
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+            opacity: 0.95;
+        }
+
+        /* 3. LEVITATING GLASS CARDS (Process & Projects) */
+        .process-step,
+        .project-card,
+        .stat-item,
+        .founder-quote-box {
+            background: rgba(255, 255, 255, 0.8) !important;
+            backdrop-filter: blur(12px) !important;
+            border: 1px solid rgba(255, 255, 255, 0.6) !important;
+            box-shadow:
+                0 4px 6px -1px rgba(0, 0, 0, 0.02),
+                0 2px 4px -1px rgba(0, 0, 0, 0.02),
+                0 20px 25px -5px rgba(0, 0, 0, 0.05) !important;
+            /* Soft, deep initial shadow */
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            border-radius: 20px !important;
+            /* Smooth, modern curves */
+        }
+
+        /* HOVER STATE: LEVITATE */
+        .process-step:hover,
+        .project-card:hover,
+        .founder-quote-box:hover {
+            transform: translateY(-12px) !important;
+            /* Significant lift */
+            box-shadow:
+                0 25px 50px -12px rgba(0, 0, 0, 0.15),
+                0 0 0 1px rgba(255, 255, 255, 0.8) inset !important;
+            /* Inner glow + deep drop shadow */
+        }
+
+        /* 4. GOLD EYEBROW & TITLES */
+        .section-eyebrow {
+            color: #d97706;
+            /* Amber-600 */
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .section-title {
+            font-size: 3rem !important;
+            color: #1e293b !important;
+            /* Slate-800 */
+            margin-bottom: 1.5rem !important;
+        }
+
+        /* 5. MICRO-INTERACTIONS */
+        .btn-join {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-join::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-join:hover::after {
+            left: 100%;
+            /* Shimmer effect */
+        }
+
+        /* 6. STAT CARDS REDESIGN */
+        .stat-item {
+            text-align: center;
+            padding: 3rem 1.5rem !important;
+        }
+
+        .stat-number {
+            background: linear-gradient(135deg, #ce112d, #df5656);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800 !important;
+        }
+
+        /* 7. LUXURY SPACING */
+        .section {
+            padding: 120px 0 !important;
+            /* Massive breathing room */
+        }
+
+        /* 8. CTA SECTION */
+        .cta-section {
+            background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%) !important;
+            padding: 140px 0 !important;
+        }
+    </style>
+</head>
+
+<body style="background-color: #FFFFFF !important;">
+    <!-- SVG Gradient Definitions (Injected for Modern UI) -->
+    <svg style="width:0;height:0;position:absolute;" aria-hidden="true" focusable="false">
+        <defs>
+            <linearGradient id="grad-red" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#EF4444; stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#B91C1C; stop-opacity:1" />
+            </linearGradient>
+            <linearGradient id="grad-blue" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#6366F1; stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#312E81; stop-opacity:1" />
+            </linearGradient>
+            <linearGradient id="grad-gold" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#FACC15; stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#F59E0B; stop-opacity:1" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- Sticky Header -->
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <a href="index.html" class="brand-link">
+                    <img src="images/logo_header.png" alt="Akneeshwaram" class="brand-logo">
+                    <span class="brand-name tracking-tight">AKNEESHWARAM</span>
+                </a>
+                <button
+                    class="btn-join hover:shadow-lg transition-all duration-300 transform hover:scale-105 border-none text-white rounded-full px-6 py-2"
+                    style="background: linear-gradient(to right, #dc2626, #991b1b) !important; color: white !important; box-shadow: 0 4px 6px -1px rgba(220, 38, 38, 0.4) !important;">Join
+                    With Us</button>
+            </div>
+            <!-- HAMBURGER REMOVED -->
+            <nav class="desktop-nav">
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link active">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li><a href="projects.html" class="nav-link">Projects</a></li>
+                    <li><a href="blog.html" class="nav-link">Blog</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- GLOBAL SCROLL NAVIGATION STRIP (Visible on ALL Pages) -->
+    <div class="news-nav-wrapper">
+        <div class="news-nav">
+            <a href="index.html" class="sub-nav-link active">Home</a>
+            <a href="about.html" class="sub-nav-link">About Us</a>
+            <a href="projects.html" class="sub-nav-link">Projects</a>
+            <a href="blog.html" class="sub-nav-link">Blog</a>
+            <a href="contact.html" class="sub-nav-link">Contact</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section" style="position: relative; z-index: 1;">
+        <!-- Double Curve Vibrant Wave (Peeking out from behind) -->
+        <div class="thick-wave-container wave-middle" style="z-index: 0;">
+            <svg viewBox="0 0 1000 350" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <path class="thick-gold" style="fill-opacity: 0.2 !important;"
+                    d="M0,130 C 100,100 250,90 380,140 C 280,105 100,115 0,160 Z"></path>
+                <path class="thick-red" style="fill-opacity: 0.1 !important;"
+                    d="M0,180 C 300,80 600,320 1000,100 L 1000,280 C 600,500 300,250 0,350 Z">
+                </path>
+                <path class="thick-blue" style="fill-opacity: 0.1 !important;"
+                    d="M0,210 C 300,110 600,350 1000,130 L 1000,210 C 600,430 300,190 0,290 Z">
+                </path>
+                <path class="thick-gold" style="fill-opacity: 0.2 !important;"
+                    d="M0,290 C 300,190 600,430 1000,210 L 1000,240 C 600,460 300,220 0,320 Z">
+                </path>
+            </svg>
+        </div>
+        <div class="hero-box">
+            <!-- Slider with Wide Community Image -->
+            <div class="slider-wrapper">
+                <div class="slide active" style="background-image: url('images/hero_bg_2.jpg');"></div>
+                <div class="slide" style="background-image: url('images/activity_4.jpg');"></div>
+                <div class="slide" style="background-image: url('images/hero_bg_3.jpg');"></div>
+            </div>
+            <!-- hero-scrim removed to keep images clearly visible -->
+
+            <!-- White Gradient Overlay -->
+            <div
+                style="position: absolute; bottom: 0; left: 0; width: 100%; height: 200px; background: linear-gradient(to top, #ffffff 10%, rgba(255,255,255,0.8) 40%, transparent 100%); z-index: 1; pointer-events: none;">
+            </div>
+
+            <div class="hero-content" data-aos="fade-right" style="z-index: 2;">
+                <h1 class="hero-title tracking-tight drop-shadow-md">AKNEESHWARAM</h1>
+                <div class="hero-taglines">
+                    <p>சுதந்திரக்காற்றை சுவாசிப்போம்</p>
+                    <p>නිදහසේ මඳනල අත් විඳිමු</p>
+                    <p>Let us breathe the air of freedom</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Ticker -->
+    <div class="ticker-wrap">
+        <div class="ticker">
+            <div class="ticker-item"><span>&#9733;</span> Current Projects Running: Food Drive 2024</div>
+            <div class="ticker-item"><span>&#9733;</span> Education for All: Scholarship Applications Open</div>
+            <div class="ticker-item"><span>&#9733;</span> Clean Water Project: New Wells in 5 Villages</div>
+            <div class="ticker-item"><span>&#9733;</span> Healthcare Camp: Free Checkups This Weekend</div>
+            <!-- Duplicate for infinite scroll -->
+            <div class="ticker-item"><span>&#9733;</span> Current Projects Running: Food Drive 2024</div>
+            <div class="ticker-item"><span>&#9733;</span> Education for All: Scholarship Applications Open</div>
+        </div>
+    </div>
+
+    <!-- NEW: TRUST/PARTNERS STRIP -->
+    <div class="partners-section">
+        <div class="container"
+            style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 30px; opacity: 0.7;">
+            <div class="partner-logo"><span></span> Global Fund</div>
+            <div class="partner-logo"><span></span> CommUnity</div>
+            <div class="partner-logo"><span></span> EduWorld</div>
+            <div class="partner-logo"><span></span> Health+</div>
+            <div class="partner-logo"><span></span> CivicGrp</div>
+        </div>
+    </div>
+
+    <!-- NEW SECTION: Our Vision & Purpose -->
+    <!-- NEW SECTION: Our Vision & Purpose -->
+    <section class="section" style="padding: 120px 0; background-color: #FAFAFA; text-align: center;">
+        <div class="container" style="max-width: 900px;">
+            <span class="section-eyebrow" data-aos="fade-up">Our Mission</span>
+            <h2 class="section-title tracking-tight" data-aos="fade-up" data-aos-delay="50">Restoring Hope, Rebuilding
+                Lives</h2>
+            <p style="font-size: 1.35rem; line-height: 1.9;" class="text-slate-500 leading-relaxed max-w-3xl mx-auto"
+                data-aos="fade-up" data-aos-delay="100">
+                To create a world where every individual has the opportunity to thrive. We are dedicated to breaking the
+                cycle of poverty through sustainable development, education, and community empowerment.
+            </p>
+        </div>
+    </section>
+
+    <section class="section" style="position: relative; z-index: 1;">
+        <!-- Double Curve Vibrant Wave (Location B: Founder Section Background) -->
+        <div class="thick-wave-container wave-middle" style="z-index: 0;">
+            <svg viewBox="0 0 1000 350" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <path class="thick-gold" style="fill-opacity: 0.2 !important;"
+                    d="M0,130 C 100,100 250,90 380,140 C 280,105 100,115 0,160 Z"></path>
+                <path class="thick-red" style="fill-opacity: 0.1 !important;"
+                    d="M0,180 C 300,80 600,320 1000,100 L 1000,280 C 600,500 300,250 0,350 Z">
+                </path>
+                <path class="thick-blue" style="fill-opacity: 0.1 !important;"
+                    d="M0,210 C 300,110 600,350 1000,130 L 1000,210 C 600,430 300,190 0,290 Z">
+                </path>
+                <path class="thick-gold" style="fill-opacity: 0.2 !important;"
+                    d="M0,290 C 300,190 600,430 1000,210 L 1000,240 C 600,460 300,220 0,320 Z">
+                </path>
+            </svg>
+        </div>
+        <div class="container">
+            <div class="split-layout">
+                <div class="split-img" data-aos="fade-right">
+                    <!-- IMAGE SWAPPED: Founder in Green T-Shirt -->
+                    <img src="images/founder_new.jpg" alt="Founder"
+                        class="rounded-2xl shadow-lg shadow-slate-200/50 hover:scale-105 transition-transform duration-500 ease-out"
+                        style="border-radius: 12px; box-shadow: var(--shadow-soft);">
+                </div>
+                <div class="split-text" data-aos="fade-left">
+                    <!-- Professional Box for Clearly Visible Content -->
+                    <div class="founder-quote-box bg-white p-10 rounded-2xl shadow-xl shadow-slate-200/40 border-l-8 border-yellow-400 relative z-10 transition-all duration-300 hover:-translate-y-1"
+                        style="background: white; padding: 40px; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.08); border-left: 8px solid var(--accent-gold); position: relative; z-index: 10;">
+
+                        <!-- Floating Quote Mark -->
+                        <div
+                            style="font-size: 6rem; color: #f1f5f9; position: absolute; top: -30px; left: 10px; z-index: -1; line-height: 1;">
+                            &#10077;</div>
+
+                        <h4
+                            style="color: var(--accent-gold); text-transform: uppercase; letter-spacing: 2px; font-weight: 700; margin-bottom: 10px;">
+                            Leadership</h4>
+                        <h2 class="section-title tracking-tight"
+                            style="text-align: left; margin-bottom: 25px; font-size: 2.2rem;">A
+                            Note from Our Founder</h2>
+
+                        <p class="text-slate-600 leading-relaxed italic"
+                            style="font-size: 1.15rem; line-height: 1.8; font-style: italic; margin-bottom: 25px;">
+                            "The strength of a nation lies not in its cities, but in the self-reliance of its villages.
+                            Akneeshwaram was born from a desire to see every child educated, every family healthy, and
+                            every
+                            community empowered."
+                        </p>
+
+                        <p
+                            style="font-weight: 800; color: #1e293b; font-size: 1.3rem; margin: 0; font-family: var(--font-heading);">
+                            - Founder Name
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: Our Approach (4 Items, 2-Col Grid) -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title tracking-tight" data-aos="fade-up">Our Approach</h2>
+            <div class="process-grid home-approach-grid"> <!-- Forced 2-Col Grid -->
+                <!-- Step 1 -->
+                <div class="process-step" data-aos="fade-up" data-aos-delay="100">
+                    <div class="process-icon">&#128269;</div>
+                    <h3>Identify</h3>
+                    <p class="text-slate-600 leading-relaxed">We work closely with local leaders to identify the most
+                        urgent needs.</p>
+                </div>
+                <!-- Step 2 -->
+                <div class="process-step" data-aos="fade-up" data-aos-delay="200">
+                    <div class="process-icon">&#128736;</div>
+                    <h3>Action</h3>
+                    <p class="text-slate-600 leading-relaxed">Mobilizing volunteers to implement sustainable solutions.
+                    </p>
+                </div>
+                <!-- Step 3 -->
+                <div class="process-step" data-aos="fade-up" data-aos-delay="300">
+                    <div class="process-icon">&#127793;</div>
+                    <h3>Empower</h3>
+                    <p class="text-slate-600 leading-relaxed">Handing over ownership to ensure long-term self-reliance.
+                    </p>
+                </div>
+                <!-- Step 4 (NEW) -->
+                <div class="process-step" data-aos="fade-up" data-aos-delay="400">
+                    <div class="process-icon">&#127757;</div>
+                    <h3>Sustainability</h3>
+                    <p class="text-slate-600 leading-relaxed">Creating lasting impact that continues for generations.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: ACTIVE PROJECTS CAROUSEL (Premium 3 Column) -->
+    <section class="section" style="background: #ffffff; padding-top: 20px;">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 80px;" data-aos="fade-up">
+                <span class="section-eyebrow">Real Impact</span>
+                <h2 class="section-title tracking-tight">Active Campaigns</h2>
+                <div class="w-24 h-1 bg-amber-500 mx-auto rounded-full mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Project 1 -->
+                <div class="project-card group cursor-pointer" data-aos="fade-up" data-aos-delay="100">
+                    <div style="overflow: hidden; border-radius: 20px 20px 0 0; position: relative; height: 300px;">
+                        <img src="images/activity_1.jpg" alt="Water Project"
+                            class="project-img group-hover:scale-105 transition-transform duration-700 w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-60"></div>
+                        <span
+                            class="absolute top-5 right-5 bg-white/90 backdrop-blur text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider text-slate-800 shadow-lg">New</span>
+                    </div>
+                    <div class="project-content p-8">
+                        <span class="project-tag">Clean Water</span>
+                        <h3
+                            class="project-title mt-2 text-2xl font-bold text-slate-800 group-hover:text-red-700 transition-colors">
+                            Well Restoration</h3>
+                        <p class="text-slate-500 mb-6 text-base leading-relaxed">Restoring 15 abandoned wells to provide
+                            clean drinking water to over 200 families in the Northern province.</p>
+                        <a href="projects.html"
+                            class="inline-flex items-center text-red-700 font-bold uppercase tracking-wide text-sm group-hover:translate-x-2 transition-transform">
+                            Full Story <span class="ml-2 text-xl">&rarr;</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card group cursor-pointer" data-aos="fade-up" data-aos-delay="200">
+                    <div style="overflow: hidden; border-radius: 20px 20px 0 0; position: relative; height: 300px;">
+                        <img src="images/activity_4.jpg" alt="Education"
+                            class="project-img group-hover:scale-105 transition-transform duration-700 w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-60"></div>
+                    </div>
+                    <div class="project-content p-8">
+                        <span class="project-tag">Education</span>
+                        <h3
+                            class="project-title mt-2 text-2xl font-bold text-slate-800 group-hover:text-red-700 transition-colors">
+                            Scholarship Drive</h3>
+                        <p class="text-slate-500 mb-6 text-base leading-relaxed">Awarding monthly stipends to 50
+                            ambitious students from low-income backgrounds to pursue higher education.</p>
+                        <a href="projects.html"
+                            class="inline-flex items-center text-red-700 font-bold uppercase tracking-wide text-sm group-hover:translate-x-2 transition-transform">
+                            Full Story <span class="ml-2 text-xl">&rarr;</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card group cursor-pointer" data-aos="fade-up" data-aos-delay="300">
+                    <div style="overflow: hidden; border-radius: 20px 20px 0 0; position: relative; height: 300px;">
+                        <img src="images/activity_3.jpg" alt="Healthcare"
+                            class="project-img group-hover:scale-105 transition-transform duration-700 w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-60"></div>
+                    </div>
+                    <div class="project-content p-8">
+                        <span class="project-tag">Healthcare</span>
+                        <h3
+                            class="project-title mt-2 text-2xl font-bold text-slate-800 group-hover:text-red-700 transition-colors">
+                            Rural Med Camps</h3>
+                        <p class="text-slate-500 mb-6 text-base leading-relaxed">Providing free weekly medical checkups
+                            and essential medicine distribution in remote rural villages.</p>
+                        <a href="projects.html"
+                            class="inline-flex items-center text-red-700 font-bold uppercase tracking-wide text-sm group-hover:translate-x-2 transition-transform">
+                            Full Story <span class="ml-2 text-xl">&rarr;</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Section: Impact Numbers (Animated) -->
+    <section class="section" style="background: url('images/hero_bg_2.jpg') fixed center/cover; position: relative;">
+        <div style="position: absolute; inset: 0; background: rgba(255,255,255,0.85);"></div> <!-- Overlay -->
+        <div class="container" style="position: relative; z-index: 2;">
+            <h2 class="section-title tracking-tight">Our Impact in Numbers</h2>
+            <div class="stats-grid"> <!-- Removed grid-cols classes as stats-grid in style.css handles layout -->
+                <div class="stat-item">
+                    <span class="stat-number" data-count="50">0</span>
+                    <span class="stat-label">Villages</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="1200">0</span>
+                    <span class="stat-label">Volunteers</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="5000">0</span>
+                    <span class="stat-label">Beneficiaries</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="10">0</span>
+                    <span class="stat-label">Years Active</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Duplicate Impact Section Removed -->
+
+    <!-- NEW: CTA SECTION (Fixed Visibility) -->
+    <div class="cta-section" style="padding-bottom: 120px !important;"> <!-- Added padding for wave overlap -->
+        <div class="cta-bg-wave"></div>
+        <div class="container" style="position: relative; z-index: 2;">
+            <!-- Force WHITE color on Heading -->
+            <h2
+                style="font-family: 'Playfair Display', serif; font-size: 3.5rem; margin-bottom: 20px; color: #FFFFFF !important; text-shadow: 0 4px 10px rgba(0,0,0,0.3);">
+                Ready to make a difference?
+            </h2>
+            <!-- Force WHITE color on Paragraph -->
+            <p
+                style="font-size: 1.25rem; margin-bottom: 40px; color: #e2e8f0 !important; max-width: 650px; margin-left: auto; margin-right: auto; line-height: 1.6;">
+                Join our movement to uplift communities. Whether you volunteer your time or donate, every bit counts
+                towards a brighter future.
+            </p>
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                <button class="btn-join"
+                    style="font-size: 1.1rem; padding: 14px 45px; background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%) !important; color: white !important; box-shadow: 0 10px 25px rgba(220, 38, 38, 0.5); border: none; border-radius: 50px; font-weight: 700; letter-spacing: 0.5px;">
+                    Donate Now
+                </button>
+                <button
+                    style="background: rgba(255,255,255,0.05); border: 2px solid rgba(255,255,255,0.4); color: white; padding: 14px 45px; border-radius: 50px; font-weight: 600; transition: all 0.3s; cursor: pointer; letter-spacing: 0.5px;"
+                    onmouseover="this.style.background='rgba(255,255,255,0.2)'; this.style.borderColor='white'"
+                    onmouseout="this.style.background='rgba(255,255,255,0.05)'; this.style.borderColor='rgba(255,255,255,0.4)'">
+                    Become a Volunteer
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Footer -->
+    <footer style="position: relative; background: #0f172a; margin-top: -1px;">
+        <!-- Dark background to match CTA, negative margin to remove gap -->
+        <!-- Double Curve Vibrant Wave (Restored Premium Design) -->
+        <div class="thick-wave-container wave-bottom-align"
+            style="top: -2px; bottom: auto; transform: scaleY(-1); z-index: 10; pointer-events: none;">
+            <!-- Overlap slightly -->
+            <svg viewBox="0 0 1000 350" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <path class="thick-gold" style="fill-opacity: 0.2 !important;"
+                    d="M0,130 C 100,100 250,90 380,140 C 280,105 100,115 0,160 Z"></path>
+                <path class="thick-red" style="fill-opacity: 0.1 !important;"
+                    d="M0,180 C 300,80 600,320 1000,100 L 1000,280 C 600,500 300,250 0,350 Z">
+                </path>
+                <path class="thick-blue" style="fill-opacity: 0.1 !important;"
+                    d="M0,210 C 300,110 600,350 1000,130 L 1000,210 C 600,430 300,190 0,290 Z">
+                </path>
+                <path class="thick-gold" style="fill-opacity: 0.2 !important;"
+                    d="M0,290 C 300,190 600,430 1000,210 L 1000,240 C 600,460 300,220 0,320 Z">
+                </path>
+            </svg>
+        </div>
+        <div class="container">
+
+            <!-- Premium Branding Header (Centered) -->
+            <div class="footer-brand" style="text-align: center; margin-bottom: 50px;">
+                <img src="images/logo_clean.png" alt="Akneeshwaram Logo"
+                    style="height: 100px; width: auto; display: block; margin: 0 auto 15px auto; filter: brightness(0) invert(1); opacity: 1;">
+                <h2 style="color: white; font-size: 2.5rem; letter-spacing: 2px; text-transform: uppercase; margin: 0;">
+                    Akneeshwaram</h2>
+            </div>
+
+            <div class="footer-grid">
+                <!-- Col 1: Mission (Text Only) -->
+                <div class="footer-col">
+                    <h4
+                        style="font-size: 1.1rem; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 10px; display: inline-block;">
+                        Our Mission</h4>
+                    <p style="font-size: 0.95rem; line-height: 1.6; margin-top: 15px;">
+                        Empowering communities through sustainable development, education, and compassion.
+                    </p>
+                </div>
+
+                <!-- Col 2: Quick Links -->
+                <div class="footer-col" style="padding-left: 10px;">
+                    <h4
+                        style="font-size: 1.1rem; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 10px; display: inline-block;">
+                        Quick Links</h4>
+                    <ul style="list-style: none; margin-top: 15px;">
+                        <li style="margin-bottom: 8px;"><a href="about.html">About Us</a></li>
+                        <li style="margin-bottom: 8px;"><a href="projects.html">Our Projects</a></li>
+                        <li style="margin-bottom: 8px;"><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Contact Info -->
+                <div class="footer-col">
+                    <h4
+                        style="font-size: 1.1rem; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 10px; display: inline-block;">
+                        Contact</h4>
+                    <div style="margin-top: 15px; font-size: 0.9rem;">
+                        <p style="margin-bottom: 8px;">123 Independence Ave,<br>Colombo 07</p>
+                        <p style="margin-bottom: 8px;">+94 11 234 5678</p>
+                        <p>hello@akneeshwaram.org</p>
+                    </div>
+                </div>
+
+                <!-- Col 4: Socials -->
+                <div class="footer-col">
+                    <h4
+                        style="font-size: 1.1rem; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 10px; display: inline-block;">
+                        Follow Us</h4>
+                    <div class="social-icons" style="margin-top: 15px;">
+                        <a href="#">FB</a> <a href="#">IG</a> <a href="#">TW</a> <a href="#">LN</a>
+                    </div>
+                </div>
+            </div>
+            <div
+                style="text-align: center; margin-top: 60px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+                &copy; 2025 Akneeshwaram Foundation.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Join With Us Modal -->
+    <div id="joinModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <h2>Join With Us</h2>
+                <p>Be a part of our mission to create lasting impact.</p>
+            </div>
+            <form id="joinForm" class="modal-form">
+                <div class="form-group">
+                    <label for="join-name" class="form-label">Full Name</label>
+                    <input type="text" id="join-name" class="form-control" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="join-phone" class="form-label">Phone Number</label>
+                    <input type="tel" id="join-phone" class="form-control" placeholder="Enter your phone number"
+                        required>
+                </div>
+                <button type="submit"
+                    style="width: 100%; margin-top: 10px; background: linear-gradient(to right, #dc2626, #991b1b) !important; color: white !important; box-shadow: 0 4px 6px -1px rgba(220, 38, 38, 0.4) !important; border: none !important; padding: 12px 24px !important; border-radius: 9999px !important; font-weight: 600 !important; cursor: pointer;">Submit</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
